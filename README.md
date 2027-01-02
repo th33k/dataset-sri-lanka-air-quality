@@ -182,6 +182,8 @@ uv run python scripts/collect_srilanka_dsd_air_quality.py --start 2023-01-01
 
 If using this dataset in academic publications, theses, environmental impact assessments, or policy briefs, please cite:
 
+GitHub's **Cite this repository** button gives the same citation from [CITATION.cff](CITATION.cff).
+
 ```bibtex
 @dataset{dataset_sri_lanka_air_quality_2026,
   author       = {{Sri Lanka Environmental Open Data Contributors}},

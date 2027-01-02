@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this dataset, please cite it and the sources listed in references."
+type: dataset
+title: "A High-Resolution Spatiotemporal Air Quality and Atmospheric Pollutant Dataset for Sri Lanka at the Divisional Secretariat Division (DSD) Level (2023–2026)"
+authors:
+  - name: "Sri Lanka Environmental Open Data Contributors"
+version: 1.0.0
+license: CC-BY-4.0
+repository-code: "https://github.com/th33k/dataset-sri-lanka-air-quality"
+references:
+  - type: data
+    title: "CAMS global atmospheric composition forecasts"
+    authors:
+      - name: "Copernicus Atmosphere Monitoring Service (CAMS), ECMWF"
+    url: "https://atmosphere.copernicus.eu"
+  - type: website
+    title: "Open-Meteo Air Quality API"
+    authors:
+      - name: "Open-Meteo"
+    url: "https://open-meteo.com/en/docs/air-quality-api"
+  - type: data
+    title: "Sri Lanka: Subnational Administrative Boundaries (COD-AB)"
+    authors:
+      - name: "Survey Department of Sri Lanka and UN OCHA"
+    url: "https://data.humdata.org/dataset/cod-ab-lka"
