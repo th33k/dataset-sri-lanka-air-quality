@@ -23,17 +23,14 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v5
 
-      - name: Set up Python
-        uses: actions/setup-python@v6
-        with:
-          python-version: '3.12'
-          cache: 'pip'
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v7
 
       - name: Install dependencies
-        run: pip install -r requirements.txt
+        run: uv sync --locked
 
       - name: Update dataset
-        run: python scripts/daily_update.py
+        run: uv run --locked python scripts/daily_update.py
 
       - name: Commit and push changes
         run: |
@@ -57,5 +54,4 @@ jobs:
             exit 0
           fi
           # six: kaggle 2.x imports it but does not declare it as a dependency
-          pip install -U kaggle six
-          kaggle datasets version -p data/processed -m "Daily update $(date -u +%Y-%m-%d)"
+          uvx --with six kaggle@latest datasets version -p data/processed -m "Daily update $(date -u +%Y-%m-%d)"

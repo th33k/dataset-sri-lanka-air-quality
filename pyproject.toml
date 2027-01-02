@@ -1,0 +1,14 @@
+[project]
+name = "dataset-sri-lanka-air-quality"
+version = "1.0.0"
+description = "Daily air quality of every Divisional Secretariat division in Sri Lanka"
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=1.24.0",
+    "pandas>=2.0.0",
+    "pyarrow>=12.0.0",
+    "requests>=2.28.0",
+]
+
+[tool.uv]
+package = false  # scripts to run, not a library to install

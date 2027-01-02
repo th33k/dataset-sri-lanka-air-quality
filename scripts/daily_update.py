@@ -1,7 +1,7 @@
 """
 Daily updater for the Sri Lanka DSD-level air quality dataset.
 
-Run by GitHub Actions every day (or by hand: `python scripts/daily_update.py`).
+Run by GitHub Actions every day (or by hand: `uv run python scripts/daily_update.py`).
 
 Each run:
   1. Drops rows that are not finished observations: dates after yesterday

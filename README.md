@@ -66,7 +66,8 @@ The dataset couples two authoritative primary data sources:
 ├── .gitignore                                 # Cache and temporary file exclusions
 ├── LICENSE                                    # Creative Commons Attribution 4.0 International (CC BY 4.0)
 ├── README.md                                  # Repository documentation and academic index
-└── requirements.txt                           # Software dependencies
+├── pyproject.toml                            # Software dependencies
+└── uv.lock                                   # Exact versions of all packages
 ```
 
 ---
@@ -123,7 +124,7 @@ District averages over the full record (2023-01-01 to 2026-11-22), from [`data/p
 
 ### Environment Setup
 ```bash
-pip install -r requirements.txt
+uv sync   # install uv first: https://docs.astral.sh/uv/
 ```
 
 ### Exploratory Data Loading in Python
@@ -145,7 +146,7 @@ print(colombo_monthly)
 
 ### Execution of Example Analysis Script
 ```bash
-python examples/analyze_air_quality.py
+uv run python examples/analyze_air_quality.py
 ```
 
 ---
@@ -167,7 +168,7 @@ This repository includes a scheduled **GitHub Actions CI/CD workflow** ([`.githu
 To reproduce or extend data collection over custom time intervals:
 
 ```bash
-python scripts/collect_srilanka_dsd_air_quality.py --start 2023-01-01
+uv run python scripts/collect_srilanka_dsd_air_quality.py --start 2023-01-01
 ```
 
 - **End date:** defaults to yesterday and is capped there; today and future dates are forecasts, not observations.

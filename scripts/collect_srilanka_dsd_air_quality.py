@@ -18,8 +18,8 @@ Features:
   - Automatic reconciliation with official Sri Lanka DSD P-codes and district/province hierarchy
 
 Usage:
-  python collect_srilanka_dsd_air_quality.py
-  python collect_srilanka_dsd_air_quality.py --start 2023-01-01 --end 2024-12-31
+  uv run python collect_srilanka_dsd_air_quality.py
+  uv run python collect_srilanka_dsd_air_quality.py --start 2023-01-01 --end 2024-12-31
 
 The end date defaults to yesterday (Sri Lanka time) and is never later than that:
 today and future dates from the API are forecasts, not observations.
