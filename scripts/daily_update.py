@@ -33,6 +33,7 @@ TIMEZONE = "Asia/Colombo"
 START_DATE = date(2023, 1, 1)
 REFRESH_DAYS = 3        # re-fetch the most recent days in case values were revised
 BATCH_SIZE = 25         # DSDs per API request
+LONG_RANGE_DAYS = 31    # a longer date range gets more time to answer
 MERGE_GAP_DAYS = 7      # join missing-date ranges closer than this into one request
 
 AIR_VARIABLES = [
@@ -91,9 +92,11 @@ def fetch(batch, start, end, retries=6):
         "hourly": ",".join(AIR_VARIABLES),
         "timezone": TIMEZONE,
     }
+    # A few days arrive in seconds or not at all, so do not wait long before trying again.
+    timeout = 90 if (end - start).days > LONG_RANGE_DAYS else 30
     for attempt in range(1, retries + 1):
         try:
-            resp = requests.get(AIR_QUALITY_URL, params=params, timeout=90)
+            resp = requests.get(AIR_QUALITY_URL, params=params, timeout=timeout)
             if resp.status_code == 429:
                 wait = 20 * attempt
                 print(f"    rate limited, waiting {wait}s ({attempt}/{retries})")
